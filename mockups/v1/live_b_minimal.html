@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.wrap { position: relative; z-index: 1; height: 480px; display: flex; flex-direction: column; }
+.stage { flex: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; padding: 4px 18px 0; gap: 8px; min-height: 0; }
+.bigtime { font-size: 108px; line-height: 0.9; letter-spacing: -0.06em; font-weight: 750; }
+.subrow { display: flex; gap: 22px; margin-top: 14px; }
+.sub .v { font-size: 34px; line-height: 1; margin-top: 3px; }
+.sub .u { font-size: 13px; color: var(--muted); font-weight: 600; margin-left: 3px; }
+.hrblock { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; padding-right: 6px; }
+.hrnum { font-size: 92px; line-height: 0.9; letter-spacing: -0.05em; font-weight: 750; }
+.zonechip { margin-top: 8px; background: #D6FF4B; color: #10140A; font-weight: 800; font-size: 16px; padding: 5px 12px; border-radius: 10px; }
+.zonescale { display: flex; gap: 4px; margin-top: 12px; width: 220px; }
+.zonescale i { flex: 1; height: 6px; border-radius: 3px; opacity: 0.35; }
+.zonescale i.on { opacity: 1; }
+.spark { height: 78px; margin: 6px 18px 0; position: relative; }
+.controls { height: 76px; margin: 8px 14px 14px; display: grid; grid-template-columns: 1fr 1fr 148px 112px; gap: 8px; }
+.step { display: flex; align-items: center; padding: 6px; gap: 6px; }
+.sb { width: 58px; height: 60px; border-radius: 13px; background: #222933; color: #F3F5F7; font-size: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid #2C3542; }
+.sv { flex: 1; text-align: center; }
+.sv .v { font-size: 30px; line-height: 1; margin-top: 2px; color: var(--lime); }
+.pause { border-radius: 16px; background: linear-gradient(180deg, #E4FF78, #C8F23A); color: #0C1006; font-weight: 800; font-size: 18px; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center; }
+.stop { border-radius: 16px; background: #2A1618; color: #FF8A8A; border: 1px solid #5A2A2E; font-weight: 800; font-size: 18px; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center; }
+.kicker { font-size: 12px; color: #AEB6C2; font-weight: 650; margin-bottom: 6px; }
+</style></head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">open<span>Fit</span></div>
+    <div class="pill ok"><i class="dot"></i>CONNECTED</div>
+    <div style="color:#C5CDD8;font-size:12px;font-weight:650">HR Zone · target Z3</div>
+    <div class="nav"><div>Home</div><div class="on">Workout</div><div>History</div></div>
+    <div class="avatar" style="background:#D6FF4B">P</div>
+  </div>
+  <div class="stage">
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <div class="kicker">ELAPSED</div>
+      <div class="bigtime num">18:42</div>
+      <div class="subrow">
+        <div class="sub"><div class="label">Speed</div><div class="v num">6.4<span class="u">mph</span></div></div>
+        <div class="sub"><div class="label">Cadence</div><div class="v num">72<span class="u">rpm</span></div></div>
+        <div class="sub"><div class="label">Power</div><div class="v num">168<span class="u">W</span></div></div>
+        <div class="sub"><div class="label">Distance</div><div class="v num">1.84<span class="u">mi</span></div></div>
+      </div>
+    </div>
+    <div class="hrblock">
+      <div class="label">Heart rate</div>
+      <div class="hrnum num">146</div>
+      <div class="zonechip">ZONE 3</div>
+      <div class="zonescale">
+        <i style="background:#6EA8FF"></i>
+        <i style="background:#4FD1A5"></i>
+        <i class="on" style="background:#D6FF4B"></i>
+        <i style="background:#FFB547"></i>
+        <i style="background:#FF6B6B"></i>
+      </div>
+      <div style="margin-top:8px;color:#8A94A3;font-size:12px;font-weight:600">138–157 bpm · in zone</div>
+    </div>
+  </div>
+  <div class="spark">
+    <svg id="spark" width="764" height="78" viewBox="0 0 764 78"></svg>
+  </div>
+  <div class="controls">
+    <div class="card step"><div class="sb">−</div><div class="sv"><div class="label">Resistance</div><div class="v num">12</div></div><div class="sb">+</div></div>
+    <div class="card step"><div class="sb">−</div><div class="sv"><div class="label">Incline</div><div class="v num">4.5<span style="font-size:14px">%</span></div></div><div class="sb">+</div></div>
+    <div class="pause">PAUSE</div>
+    <div class="stop">STOP</div>
+  </div>
+</div>
+<div class="example" style="left:16px;right:auto;bottom:1px">Example data</div>
+<script>
+function series(n, fn){const a=[];for(let i=0;i<n;i++)a.push(fn(i/(n-1)));return a;}
+function smooth(pts){
+  let d="M"+pts[0][0].toFixed(1)+","+pts[0][1].toFixed(1);
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2;
+    d+=" C"+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+","+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+" "+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+","+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+" "+p2[0].toFixed(1)+","+p2[1].toFixed(1);
+  }
+  return d;
+}
+const N=100;
+const hr=series(N,t=>108+42*(1-Math.exp(-t*3.2))+6*Math.sin(t*16));
+const watts=series(N,t=>120+36*Math.sin(t*18)*(0.55+0.45*Math.sin(t*3.2))+14*Math.sin(t*7));
+function map(arr,min,max,H){return arr.map((v,i)=>[i/(arr.length-1)*764, 8+(H-16)*(1-(v-min)/(max-min))]);}
+const hp=map(hr,90,180,78), wp=map(watts,60,220,78);
+document.getElementById("spark").innerHTML =
+  '<path d="'+smooth(wp)+'" fill="none" stroke="#D6FF4B" stroke-width="2.4" opacity="0.85"/>'+
+  '<path d="'+smooth(hp)+'" fill="none" stroke="#FF7A8A" stroke-width="2.4"/>';
+</script>
+</body></html>

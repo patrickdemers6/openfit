@@ -1,0 +1,53 @@
+@font-face { font-family: Inter; src: url("file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 800px; height: 480px; overflow: hidden; }
+body {
+  font-family: Inter, sans-serif;
+  background: #0A0C0F;
+  color: #F3F5F7;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+:root {
+  --lime: #D6FF4B;
+  --lime-dim: #9BBF2E;
+  --card: #14181E;
+  --card2: #1A1F27;
+  --line: #242B35;
+  --muted: #8A94A3;
+  --dim: #5C6675;
+  --text: #F3F5F7;
+  --z1: #6EA8FF;
+  --z2: #4FD1A5;
+  --z3: #D6FF4B;
+  --z4: #FFB547;
+  --z5: #FF6B6B;
+  --hr: #FF7A8A;
+  --watts: #D6FF4B;
+  --rpm: #7CC4FF;
+}
+.glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(520px 260px at 12% -10%, rgba(214,255,75,0.10), transparent 70%),
+    radial-gradient(420px 240px at 100% 110%, rgba(124,196,255,0.06), transparent 70%);
+}
+.num { font-variant-numeric: tabular-nums; letter-spacing: -0.03em; font-weight: 700; }
+.label { font-size: 10px; letter-spacing: 0.12em; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+.card { background: linear-gradient(180deg, #181D25 0%, #13171D 100%); border: 1px solid #232A34; border-radius: 16px; }
+.example {
+  position: absolute; right: 12px; bottom: 6px; z-index: 5;
+  font-size: 9px; letter-spacing: 0.14em; font-weight: 700; color: #6B7584;
+  text-transform: uppercase;
+}
+.top { display: flex; align-items: center; height: 44px; padding: 0 14px; gap: 10px; position: relative; z-index: 2; }
+.brand { font-weight: 800; font-size: 18px; letter-spacing: -0.04em; }
+.brand span { color: var(--lime); }
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+.pill.ok { background: rgba(214,255,75,0.12); color: var(--lime); border: 1px solid rgba(214,255,75,0.28); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+.avatar { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #0B0D10; }
+.nav { margin-left: auto; display: flex; background: #12161C; border: 1px solid #232A34; border-radius: 12px; padding: 3px; gap: 2px; }
+.nav div { padding: 6px 12px; border-radius: 9px; font-size: 12px; font-weight: 650; color: #9AA3B0; }
+.nav div.on { background: var(--lime); color: #0B0D10; font-weight: 750; }

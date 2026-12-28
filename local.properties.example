@@ -1,0 +1,31 @@
+# Copy to local.properties and edit. local.properties is gitignored.
+# Update feed checked by the console. Must be plain http:// (Android 2.2 has no modern TLS).
+# Leave empty to disable update checks.
+update.feed.url=
+
+# Default profiles created on first launch. ids are stable keys stored in history files.
+profile.ids=user1,user2,user3,user4,user5,user6
+profile.names=User 1,User 2,User 3,User 4,User 5,User 6
+profile.default.id=user1
+# Optional owner defaults (birth year / weight) applied to one profile id. 0 = unset.
+profile.owner.id=
+profile.owner.birthYear=0
+profile.owner.weightLb=0
+
+# Release signing. The keystore itself must never be committed.
+# If the keystore does not exist, build.sh creates one with these values.
+keystore.path=app/openfit-release.keystore
+keystore.alias=openfit
+keystore.storepass=changeit
+keystore.keypass=changeit
+keystore.dname=CN=openFit
+
+# Optional remote-debug relay. Files contain the endpoint host:port and the shared secret.
+remote.endpoint.file=remote/ENDPOINT
+remote.secret.file=remote/SECRET
+
+# Optional: scripts/publish_update.sh
+publish.ssh.host=
+publish.base.url=
+publish.container=
+publish.remote.dir=/data/openfit

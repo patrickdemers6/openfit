@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.wrap { position: relative; z-index: 1; height: 480px; display: flex; flex-direction: column; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; padding: 0 16px 8px; }
+.toolbar h1 { font-size: 22px; letter-spacing: -0.04em; font-weight: 750; }
+.seg { display: flex; background: #12161C; border: 1px solid #232A34; border-radius: 12px; padding: 3px; }
+.seg div { padding: 6px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; color: #9AA3B0; }
+.seg div.on { background: #D6FF4B; color: #0B0D10; }
+.main { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 10px; padding: 0 14px 14px; flex: 1; min-height: 0; }
+.chart { padding: 12px 12px 6px; display: flex; flex-direction: column; }
+.totals { display: flex; gap: 18px; margin-top: 4px; }
+.totals .v { font-size: 22px; font-weight: 750; letter-spacing: -0.03em; }
+.totals .u { font-size: 11px; color: var(--muted); font-weight: 650; }
+.prs { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.pr { display: flex; align-items: center; gap: 10px; background: #1A1F27; border-radius: 12px; padding: 8px 10px; }
+.pr .ic { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #0C1006; }
+.pr .t { font-size: 12px; color: var(--muted); font-weight: 650; }
+.pr .v { font-size: 16px; font-weight: 750; letter-spacing: -0.02em; }
+.pr .d { margin-left: auto; font-size: 11px; color: #8A94A3; font-weight: 600; text-align: right; }
+</style></head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">open<span>Fit</span></div>
+    <div class="pill ok"><i class="dot"></i>CONNECTED</div>
+    <div class="nav"><div>Home</div><div>Workout</div><div class="on">History</div></div>
+    <div class="avatar" style="background:#D6FF4B">P</div>
+  </div>
+  <div class="toolbar">
+    <div>
+      <h1>Trends · User 3</h1>
+    </div>
+    <div class="seg"><div class="on">Weekly</div><div>Monthly</div></div>
+  </div>
+  <div class="main">
+    <div class="card chart">
+      <div class="label">Active minutes by week</div>
+      <div class="totals">
+        <div><div class="v num">3h 12m</div><div class="u">THIS WEEK</div></div>
+        <div><div class="v num">18.6</div><div class="u">MILES</div></div>
+        <div><div class="v num">1,840</div><div class="u">KCAL</div></div>
+        <div><div class="v num">4</div><div class="u">WORKOUTS</div></div>
+      </div>
+      <svg id="bars" width="100%" height="250" viewBox="0 0 430 250"></svg>
+    </div>
+    <div class="card prs">
+      <div class="label">Personal bests</div>
+      <div class="pr"><div class="ic" style="background:#D6FF4B">T</div><div><div class="t">Longest</div><div class="v num">32:18</div></div><div class="d">Dec 12</div></div>
+      <div class="pr"><div class="ic" style="background:#7CC4FF">D</div><div><div class="t">Farthest</div><div class="v num">4.12 mi</div></div><div class="d">Dec 12</div></div>
+      <div class="pr"><div class="ic" style="background:#FFB547">C</div><div><div class="t">Most calories</div><div class="v num">386 kcal</div></div><div class="d">Nov 28</div></div>
+      <div class="pr"><div class="ic" style="background:#FF7A8A">W</div><div><div class="t">Highest avg watts</div><div class="v num">154 W</div></div><div class="d">Today</div></div>
+      <div style="margin-top:auto;color:#8A94A3;font-size:11px;font-weight:600">Monthly view shows the last 6 months.</div>
+    </div>
+  </div>
+</div>
+<div class="example" style="left:16px;right:auto;bottom:1px">Example data</div>
+<script>
+const weeks = [
+  {l:"Nov 2", m:96}, {l:"Nov 9", m:128}, {l:"Nov 16", m:74}, {l:"Nov 23", m:150},
+  {l:"Nov 30", m:112}, {l:"Dec 7", m:168}, {l:"Dec 14", m:140}, {l:"Dec 21", m:192}
+];
+const svg = document.getElementById("bars");
+const max = 220, base = 214, topY = 28;
+let g = "";
+for (let k=0;k<4;k++){
+  const y = top + (base-topY)*k/3;
+  g += '<line x1="8" y1="'+y+'" x2="422" y2="'+y+'" stroke="#232A34"/>';
+}
+weeks.forEach((w,i) => {
+  const x = 22 + i*50;
+  const h = (base-topY)*w.m/max;
+  const y = base - h;
+  const on = i === weeks.length-1;
+  g += '<rect x="'+x+'" y="'+y+'" width="30" height="'+h+'" rx="8" fill="'+(on?"#D6FF4B":"#31402C")+'"/>';
+  g += '<text x="'+(x+15)+'" y="'+(y-7)+'" text-anchor="middle" fill="#C5CDD8" font-size="10" font-weight="700" font-family="Inter">'+w.m+'</text>';
+  g += '<text x="'+(x+15)+'" y="236" text-anchor="middle" fill="'+(on?"#D6FF4B":"#8A94A3")+'" font-size="10" font-weight="700" font-family="Inter">'+w.l+'</text>';
+});
+// trend line through bar tops
+const pts = weeks.map((w,i) => [37+i*50, base - (base-topY)*w.m/max]);
+let d = "M"+pts[0][0]+","+pts[0][1];
+for (let i=0;i<pts.length-1;i++){
+  const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2;
+  d += " C"+(p1[0]+(p2[0]-p0[0])/6)+","+(p1[1]+(p2[1]-p0[1])/6)+" "+(p2[0]-(p3[0]-p1[0])/6)+","+(p2[1]-(p3[1]-p1[1])/6)+" "+p2[0]+","+p2[1];
+}
+g += '<path d="'+d+'" fill="none" stroke="#F3F5F7" stroke-width="1.6" opacity="0.55"/>';
+svg.innerHTML = g;
+</script>
+</body></html>

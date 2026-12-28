@@ -1,0 +1,144 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.wrap { position: relative; z-index: 1; height: 480px; display: flex; flex-direction: column; }
+.prog { color: #C5CDD8; font-size: 12px; font-weight: 600; }
+.prog b { color: #fff; font-weight: 700; }
+.body { display: grid; grid-template-columns: 292px 1fr; gap: 10px; padding: 0 12px; flex: 1; min-height: 0; }
+.metrics { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 86px 1fr 1fr 1fr; gap: 8px; }
+.m { padding: 8px 12px 6px; position: relative; overflow: hidden; }
+.m .v { font-size: 36px; line-height: 1.05; margin-top: 2px; }
+.m .u { font-size: 11px; color: var(--muted); font-weight: 600; margin-left: 3px; letter-spacing: 0; }
+.m.hero { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 6px 14px; }
+.m.hero .v { font-size: 46px; }
+.hrzone { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.zbadge { background: var(--z3); color: #10140A; font-weight: 800; font-size: 13px; padding: 3px 8px; border-radius: 8px; }
+.m.hr .v { color: #fff; }
+.barmini { position: absolute; left: 12px; right: 12px; bottom: 7px; height: 3px; border-radius: 2px; background: #262E39; overflow: hidden; }
+.barmini i { display: block; height: 100%; background: var(--lime); border-radius: 2px; }
+.right { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.chartcard { flex: 1; padding: 10px 12px 6px; position: relative; display: flex; flex-direction: column; }
+.chead { display: flex; align-items: center; justify-content: space-between; }
+.legend { display: flex; gap: 12px; font-size: 11px; font-weight: 650; color: #C5CDD8; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.rings { display: flex; gap: 8px; }
+.ring { flex: 1; display: flex; align-items: center; gap: 10px; padding: 8px 10px; }
+.ring .t { font-size: 15px; font-weight: 750; letter-spacing: -0.02em; }
+.ring .s { font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+.controls { height: 78px; margin: 8px 12px 12px; display: grid; grid-template-columns: 1.15fr 1.15fr 150px 118px; gap: 8px; }
+.step { display: flex; align-items: center; padding: 6px; gap: 6px; }
+.step button, .btn { border: 0; font-family: inherit; }
+.sb { width: 56px; height: 62px; border-radius: 13px; background: #222933; color: #F3F5F7; font-size: 30px; font-weight: 500; display: flex; align-items: center; justify-content: center; border: 1px solid #2C3542; }
+.sv { flex: 1; text-align: center; }
+.sv .v { font-size: 30px; line-height: 1; margin-top: 2px; color: var(--lime); }
+.pause { border-radius: 16px; background: linear-gradient(180deg, #E4FF78, #C8F23A); color: #0C1006; font-weight: 800; font-size: 18px; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center; }
+.stop { border-radius: 16px; background: #2A1618; color: #FF8A8A; border: 1px solid #5A2A2E; font-weight: 800; font-size: 18px; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center; }
+</style></head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">open<span>Fit</span></div>
+    <div class="pill ok"><i class="dot"></i>CONNECTED</div>
+    <div class="prog"><b>Intervals</b> · Push 4/7 · 0:38 left</div>
+    <div class="nav"><div>Home</div><div class="on">Workout</div><div>History</div></div>
+    <div class="avatar" style="background:#D6FF4B">P</div>
+  </div>
+  <div class="body">
+    <div class="metrics">
+      <div class="card m hero" style="grid-column:1 / -1">
+        <div><div class="label">Time</div><div class="v num">18:42</div></div>
+        <div class="hrzone"><div class="label">Elapsed</div><div style="font-size:12px;color:#C5CDD8;font-weight:650">of 20:00</div></div>
+      </div>
+      <div class="card m"><div class="label">Speed</div><div class="v num">6.4<span class="u">mph</span></div></div>
+      <div class="card m"><div class="label">Cadence</div><div class="v num">72<span class="u">rpm</span></div></div>
+      <div class="card m"><div class="label">Power</div><div class="v num">168<span class="u">W</span></div><div class="barmini"><i style="width:62%"></i></div></div>
+      <div class="card m hr"><div class="label">Heart rate</div><div class="v num">146<span class="u">bpm</span></div>
+        <div style="position:absolute;right:10px;top:8px" class="zbadge">Z3</div>
+      </div>
+      <div class="card m"><div class="label">Distance</div><div class="v num">1.84<span class="u">mi</span></div></div>
+      <div class="card m"><div class="label">Calories</div><div class="v num">212<span class="u">kcal</span></div></div>
+    </div>
+    <div class="right">
+      <div class="card chartcard">
+        <div class="chead">
+          <div class="label">Session · rolling</div>
+          <div class="legend">
+            <span><i style="background:#D6FF4B"></i>Watts</span>
+            <span><i style="background:#FF7A8A"></i>HR</span>
+            <span><i style="background:#7CC4FF"></i>RPM</span>
+          </div>
+        </div>
+        <svg id="chart" width="100%" height="196" viewBox="0 0 460 196" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="rings">
+        <div class="card ring">
+          <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="none" stroke="#262E39" stroke-width="5"/><circle cx="23" cy="23" r="18" fill="none" stroke="#D6FF4B" stroke-width="5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="7.4" transform="rotate(-90 23 23)"/><text x="23" y="27" text-anchor="middle" fill="#F3F5F7" font-size="11" font-weight="750" font-family="Inter">94%</text></svg>
+          <div><div class="t">18:42</div><div class="s">Time goal 20:00</div></div>
+        </div>
+        <div class="card ring">
+          <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="none" stroke="#262E39" stroke-width="5"/><circle cx="23" cy="23" r="18" fill="none" stroke="#7CC4FF" stroke-width="5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="43.0" transform="rotate(-90 23 23)"/><text x="23" y="27" text-anchor="middle" fill="#F3F5F7" font-size="11" font-weight="750" font-family="Inter">62%</text></svg>
+          <div><div class="t">1.84 mi</div><div class="s">Distance goal 3.0</div></div>
+        </div>
+        <div class="card ring">
+          <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="none" stroke="#262E39" stroke-width="5"/><circle cx="23" cy="23" r="18" fill="none" stroke="#FFB547" stroke-width="5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="33.9" transform="rotate(-90 23 23)"/><text x="23" y="27" text-anchor="middle" fill="#F3F5F7" font-size="11" font-weight="750" font-family="Inter">71%</text></svg>
+          <div><div class="t">212 kcal</div><div class="s">Calorie goal 300</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="card step"><div class="sb">−</div><div class="sv"><div class="label">Resistance</div><div class="v num">12</div></div><div class="sb">+</div></div>
+    <div class="card step"><div class="sb">−</div><div class="sv"><div class="label">Incline</div><div class="v num">4.5<span style="font-size:14px">%</span></div></div><div class="sb">+</div></div>
+    <div class="pause">PAUSE</div>
+    <div class="stop">STOP</div>
+  </div>
+</div>
+<div class="example" style="left:14px;right:auto;bottom:1px">Example data</div>
+<script>
+function series(n, fn) { const a=[]; for (let i=0;i<n;i++) a.push(fn(i/(n-1), i)); return a; }
+function smooth(pts) {
+  if (pts.length < 2) return "";
+  let d = "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
+  for (let i=0;i<pts.length-1;i++) {
+    const p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || p2;
+    const c1x = p1[0] + (p2[0]-p0[0])/6, c1y = p1[1] + (p2[1]-p0[1])/6;
+    const c2x = p2[0] - (p3[0]-p1[0])/6, c2y = p2[1] - (p3[1]-p1[1])/6;
+    d += " C" + c1x.toFixed(1)+","+c1y.toFixed(1)+" "+c2x.toFixed(1)+","+c2y.toFixed(1)+" "+p2[0].toFixed(1)+","+p2[1].toFixed(1);
+  }
+  return d;
+}
+const N = 90;
+const watts = series(N, (t,i) => 120 + 40*Math.sin(t*18) * (0.55+0.45*Math.sin(t*3.2)) + 18*Math.sin(t*7) + (t>0.85? 8:0));
+const hr = series(N, (t) => 108 + 42*(1-Math.exp(-t*3.2)) + 6*Math.sin(t*16) + 3*Math.sin(t*40));
+const rpm = series(N, (t) => 64 + 8*Math.sin(t*18+0.4) + 3*Math.sin(t*5));
+const W=460, H=196, L=28, R=8, T=10, B=22;
+function map(arr, min, max) {
+  return arr.map((v,i) => [L + (W-L-R)*i/(arr.length-1), T + (H-T-B)*(1-(v-min)/(max-min))]);
+}
+const svg = document.getElementById("chart");
+let g = "";
+for (let k=0;k<4;k++) {
+  const y = T + (H-T-B)*k/3;
+  g += '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#232A34" stroke-width="1"/>';
+}
+const wp = map(watts, 60, 220);
+const hp = map(hr, 90, 180);
+const rp = map(rpm, 40, 90);
+const area = smooth(wp) + " L" + wp[wp.length-1][0].toFixed(1) + "," + (H-B) + " L" + wp[0][0].toFixed(1) + "," + (H-B) + " Z";
+g += '<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6FF4B" stop-opacity="0.28"/><stop offset="1" stop-color="#D6FF4B" stop-opacity="0"/></linearGradient></defs>';
+g += '<path d="'+area+'" fill="url(#wg)"/>';
+g += '<path d="'+smooth(rp)+'" fill="none" stroke="#7CC4FF" stroke-width="2" stroke-linecap="round" opacity="0.9"/>';
+g += '<path d="'+smooth(hp)+'" fill="none" stroke="#FF7A8A" stroke-width="2.2" stroke-linecap="round"/>';
+g += '<path d="'+smooth(wp)+'" fill="none" stroke="#D6FF4B" stroke-width="2.6" stroke-linecap="round"/>';
+const last = wp[wp.length-1];
+g += '<circle cx="'+last[0]+'" cy="'+last[1]+'" r="4.5" fill="#D6FF4B" stroke="#0A0C0F" stroke-width="2"/>';
+const labels = ["0:00","5:00","10:00","15:00","18:42"];
+labels.forEach((lb,i) => {
+  const x = L + (W-L-R)*i/(labels.length-1);
+  g += '<text x="'+x+'" y="'+(H-6)+'" fill="#6B7584" font-size="10" font-family="Inter" text-anchor="'+(i===0?"start":i===labels.length-1?"end":"middle")+'">'+lb+'</text>';
+});
+svg.innerHTML = g;
+</script>
+</body></html>

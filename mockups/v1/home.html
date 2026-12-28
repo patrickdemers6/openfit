@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.wrap { position: relative; z-index: 1; height: 480px; display: flex; flex-direction: column; }
+.hello { padding: 2px 16px 8px; display: flex; align-items: flex-end; justify-content: space-between; }
+.hello h1 { font-size: 26px; letter-spacing: -0.04em; font-weight: 750; }
+.hello p { color: var(--muted); font-size: 13px; font-weight: 550; margin-top: 2px; }
+.profiles { display: flex; gap: 8px; }
+.prof { width: 78px; height: 64px; border-radius: 16px; background: #14181E; border: 1px solid #262E39; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.prof.on { border-color: #D6FF4B; background: #1A2114; }
+.prof .avatar { width: 28px; height: 28px; font-size: 12px; }
+.prof .nm { font-size: 11px; font-weight: 700; color: #D5DCE4; }
+.grid { display: grid; grid-template-columns: 250px 1fr; gap: 10px; padding: 0 14px 14px; flex: 1; min-height: 0; }
+.quick { display: flex; flex-direction: column; gap: 8px; }
+.qs { flex: 1.3; border-radius: 20px; background: linear-gradient(160deg, #E6FF86 0%, #C6F236 55%, #A9D62A 100%); color: #0C1006; padding: 16px 16px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+.qs .k { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; }
+.qs h2 { font-size: 32px; letter-spacing: -0.04em; line-height: 0.95; font-weight: 800; }
+.qs .go { align-self: flex-start; background: #0C1006; color: #D6FF4B; font-weight: 800; font-size: 13px; padding: 8px 14px; border-radius: 999px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mode { height: 64px; border-radius: 16px; padding: 10px 12px; }
+.mode .t { font-size: 14px; font-weight: 750; margin-top: 2px; }
+.right { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.week { flex: 1.15; padding: 12px 14px 8px; display: flex; flex-direction: column; }
+.whead { display: flex; justify-content: space-between; align-items: baseline; }
+.whead .tot { font-size: 22px; font-weight: 750; letter-spacing: -0.03em; }
+.last { flex: 0.95; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.stats { display: flex; gap: 16px; margin-top: 8px; }
+.stats .v { font-size: 20px; font-weight: 750; letter-spacing: -0.03em; }
+.stats .u { font-size: 11px; color: var(--muted); font-weight: 650; }
+</style></head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">open<span>Fit</span></div>
+    <div class="pill ok"><i class="dot"></i>CONNECTED</div>
+    <div class="nav"><div class="on">Home</div><div>Workout</div><div>History</div></div>
+  </div>
+  <div class="hello">
+    <div>
+      <h1>Good evening, User 3</h1>
+      <p>FreeMotion 845 · ready to ride</p>
+    </div>
+    <div class="profiles">
+      <div class="prof on"><div class="avatar" style="background:#D6FF4B">P</div><div class="nm">User 3</div></div>
+      <div class="prof"><div class="avatar" style="background:#F9A8D4">J</div><div class="nm">John</div></div>
+      <div class="prof"><div class="avatar" style="background:#7CC4FF">A</div><div class="nm">Alex</div></div>
+      <div class="prof"><div class="avatar" style="background:#2A313C;color:#C5CDD8;border:1px dashed #4A5564">+</div><div class="nm">Add</div></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="quick">
+      <div class="qs">
+        <div class="k">QUICK START</div>
+        <h2>Start<br>moving</h2>
+        <div class="go">Manual workout →</div>
+      </div>
+      <div class="modes">
+        <div class="card mode"><div class="label">20 min</div><div class="t">Intervals</div></div>
+        <div class="card mode"><div class="label">Heart rate</div><div class="t">HR Zone</div></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card week">
+        <div class="whead">
+          <div><div class="label">This week</div><div class="tot num">3h 12m</div></div>
+          <div style="text-align:right;color:#AEB6C2;font-size:12px;font-weight:650">4 workouts · 18.6 mi<br><span style="color:#D6FF4B">Goal 4h · 80%</span></div>
+        </div>
+        <svg id="week" width="100%" height="118" viewBox="0 0 480 118"></svg>
+      </div>
+      <div class="card last">
+        <div>
+          <div class="label">Last workout · Yesterday 6:40 PM</div>
+          <div style="font-size:18px;font-weight:750;margin-top:3px;letter-spacing:-0.03em">20-Min Intervals</div>
+          <div class="stats">
+            <div><div class="v num">21:04</div><div class="u">TIME</div></div>
+            <div><div class="v num">2.41</div><div class="u">MILES</div></div>
+            <div><div class="v num">248</div><div class="u">KCAL</div></div>
+            <div><div class="v num">151</div><div class="u">AVG W</div></div>
+            <div><div class="v num">138</div><div class="u">AVG HR</div></div>
+          </div>
+        </div>
+        <svg id="mini" width="150" height="72" viewBox="0 0 150 72"></svg>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="example" style="left:16px;right:auto;bottom:2px">Example data · John and Alex are sample profiles</div>
+<script>
+const days = [
+  {d:"Mon", m:32}, {d:"Tue", m:0}, {d:"Wed", m:45}, {d:"Thu", m:28},
+  {d:"Fri", m:0}, {d:"Sat", m:52}, {d:"Sun", m:35}
+];
+const svg = document.getElementById("week");
+const max = 60, base = 96, topY = 8;
+let g = "";
+days.forEach((day, i) => {
+  const x = 18 + i * 66;
+  const h = day.m === 0 ? 4 : (base-topY) * day.m / max;
+  const y = base - h;
+  const fill = day.m === 0 ? "#242C36" : (i === 6 ? "#D6FF4B" : "#3E4A38");
+  const stroke = i === 6 ? "#D6FF4B" : "none";
+  g += '<rect x="'+x+'" y="'+y+'" width="36" height="'+h+'" rx="8" fill="'+fill+'"/>';
+  if (day.m) g += '<text x="'+(x+18)+'" y="'+(y-6)+'" text-anchor="middle" fill="#C5CDD8" font-size="11" font-weight="700" font-family="Inter">'+day.m+'m</text>';
+  g += '<text x="'+(x+18)+'" y="114" text-anchor="middle" fill="'+(i===6?"#D6FF4B":"#8A94A3")+'" font-size="11" font-weight="700" font-family="Inter">'+day.d+'</text>';
+});
+svg.innerHTML = g;
+
+function smooth(pts){
+  let d="M"+pts[0][0].toFixed(1)+","+pts[0][1].toFixed(1);
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2;
+    d+=" C"+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+","+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+" "+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+","+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+" "+p2[0].toFixed(1)+","+p2[1].toFixed(1);
+  }
+  return d;
+}
+const pts = [];
+for (let i=0;i<36;i++){
+  const t=i/35;
+  const v = 110 + 50*Math.sin(t*14)*(0.4+0.6*Math.sin(t*3)) + 10*Math.sin(t*6);
+  pts.push([4+t*142, 8+56*(1-(v-70)/140)]);
+}
+const area = smooth(pts) + " L146,70 L4,70 Z";
+document.getElementById("mini").innerHTML =
+  '<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6FF4B" stop-opacity="0.35"/><stop offset="1" stop-color="#D6FF4B" stop-opacity="0"/></linearGradient></defs>'+
+  '<path d="'+area+'" fill="url(#mg)"/><path d="'+smooth(pts)+'" fill="none" stroke="#D6FF4B" stroke-width="2"/>';
+</script>
+</body></html>

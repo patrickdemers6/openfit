@@ -1,0 +1,46 @@
+# Local configuration and secrets
+local.properties
+*.keystore
+*.jks
+*.idsig
+remote/SECRET
+remote/ENDPOINT
+remote/lubuntu_key
+remote/lubuntu_key.pub
+remote/*.log
+remote/*.bak*
+remote/__pycache__/
+
+# Deployment and device captures
+remote/
+console-logs/
+bootloop-research/
+feed-check/
+flowtest/
+test/emulator/out/
+test/emulator/shots/
+emulator-test/
+
+# Proprietary iFit artifacts and reverse-engineering output
+re/
+apks/
+*.apk
+
+# Build output and SDK
+release/
+tools/
+build/
+*.dex
+*.class
+
+# Screenshots and raw framebuffers
+*.png
+!docs/screenshots/*.png
+*.jpg
+*.raw
+*.tgz
+
+# Editor
+.idea/
+*.iml
+.DS_Store

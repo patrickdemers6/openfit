@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.wrap { position: relative; z-index: 1; height: 480px; display: flex; flex-direction: column; }
+.head { padding: 0 16px 8px; display: flex; justify-content: space-between; align-items: flex-end; }
+.head h1 { font-size: 24px; letter-spacing: -0.04em; font-weight: 750; }
+.head p { color: var(--muted); font-size: 12px; font-weight: 600; margin-top: 2px; }
+.kpis { display: flex; gap: 8px; padding: 0 14px 8px; }
+.kpi { flex: 1; padding: 8px 10px; }
+.kpi .v { font-size: 24px; font-weight: 750; letter-spacing: -0.03em; margin-top: 2px; }
+.kpi .u { font-size: 11px; color: var(--muted); font-weight: 650; margin-left: 2px; }
+.main { display: grid; grid-template-columns: 250px 1fr; gap: 8px; padding: 0 14px; flex: 1; min-height: 0; }
+.zones { padding: 10px 12px; }
+.zrow { display: grid; grid-template-columns: 28px 1fr 42px; align-items: center; gap: 8px; margin-top: 9px; }
+.zrow .zn { font-weight: 800; font-size: 12px; }
+.track { height: 12px; background: #222933; border-radius: 6px; overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: 6px; }
+.zrow .tm { text-align: right; font-size: 12px; font-weight: 700; color: #D5DCE4; }
+.chart { padding: 10px 12px 4px; display: flex; flex-direction: column; }
+.badges { display: flex; gap: 8px; padding: 8px 14px 14px; }
+.badge { flex: 1; display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
+.medal { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; color: #0C1006; }
+.badge .t { font-size: 13px; font-weight: 750; }
+.badge .s { font-size: 11px; color: var(--muted); font-weight: 600; }
+.legend { display: flex; gap: 12px; font-size: 11px; font-weight: 650; color: #C5CDD8; }
+.legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+</style></head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">open<span>Fit</span></div>
+    <div class="pill ok"><i class="dot"></i>SAVED</div>
+    <div class="nav"><div>Home</div><div>Workout</div><div class="on">History</div></div>
+    <div class="avatar" style="background:#D6FF4B">P</div>
+  </div>
+  <div class="head">
+    <div>
+      <h1>Workout complete</h1>
+      <p>20-Min Intervals · Today 6:12 PM · User 3</p>
+    </div>
+    <div style="color:#D6FF4B;font-weight:750;font-size:13px">2 personal bests</div>
+  </div>
+  <div class="kpis">
+    <div class="card kpi"><div class="label">Time</div><div class="v num">20:00</div></div>
+    <div class="card kpi"><div class="label">Distance</div><div class="v num">2.36<span class="u">mi</span></div></div>
+    <div class="card kpi"><div class="label">Calories</div><div class="v num">241<span class="u">kcal</span></div></div>
+    <div class="card kpi"><div class="label">Avg watts</div><div class="v num">154<span class="u">W</span></div></div>
+    <div class="card kpi"><div class="label">Avg HR</div><div class="v num">139<span class="u">bpm</span></div></div>
+    <div class="card kpi"><div class="label">Avg RPM</div><div class="v num">68</div></div>
+  </div>
+  <div class="main">
+    <div class="card zones">
+      <div class="label">Heart rate zones</div>
+      <div class="zrow"><div class="zn" style="color:#6EA8FF">Z1</div><div class="track"><i style="width:12%;background:#6EA8FF"></i></div><div class="tm">2:24</div></div>
+      <div class="zrow"><div class="zn" style="color:#4FD1A5">Z2</div><div class="track"><i style="width:28%;background:#4FD1A5"></i></div><div class="tm">5:36</div></div>
+      <div class="zrow"><div class="zn" style="color:#D6FF4B">Z3</div><div class="track"><i style="width:41%;background:#D6FF4B"></i></div><div class="tm">8:12</div></div>
+      <div class="zrow"><div class="zn" style="color:#FFB547">Z4</div><div class="track"><i style="width:16%;background:#FFB547"></i></div><div class="tm">3:12</div></div>
+      <div class="zrow"><div class="zn" style="color:#FF6B6B">Z5</div><div class="track"><i style="width:3%;background:#FF6B6B"></i></div><div class="tm">0:36</div></div>
+      <div style="margin-top:12px;color:#8A94A3;font-size:11px;font-weight:600">Most time in Z3 · max HR 196</div>
+    </div>
+    <div class="card chart">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="label">Full session</div>
+        <div class="legend"><span><i style="background:#D6FF4B"></i>Watts</span><span><i style="background:#FF7A8A"></i>HR</span><span><i style="background:#7CC4FF"></i>RPM</span></div>
+      </div>
+      <svg id="chart" width="100%" height="168" viewBox="0 0 470 168"></svg>
+    </div>
+  </div>
+  <div class="badges">
+    <div class="card badge"><div class="medal" style="background:#D6FF4B">PR</div><div><div class="t">Highest avg watts</div><div class="s">154 W · previous 149 W</div></div></div>
+    <div class="card badge"><div class="medal" style="background:#FFB547">PR</div><div><div class="t">Most calories</div><div class="s">241 kcal · previous 228</div></div></div>
+    <div class="card badge"><div class="medal" style="background:#2A313C;color:#C5CDD8">—</div><div><div class="t">Longest</div><div class="s">20:00 · best 32:18</div></div></div>
+  </div>
+</div>
+<div class="example" style="left:16px;right:auto;bottom:1px">Example data</div>
+<script>
+function series(n, fn){const a=[];for(let i=0;i<n;i++)a.push(fn(i/(n-1)));return a;}
+function smooth(pts){
+  let d="M"+pts[0][0].toFixed(1)+","+pts[0][1].toFixed(1);
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2;
+    d+=" C"+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+","+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+" "+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+","+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+" "+p2[0].toFixed(1)+","+p2[1].toFixed(1);
+  }
+  return d;
+}
+const N=120;
+function interval(t){
+  if (t < 0.15) return 0.28 + t;
+  if (t > 0.88) return 0.22;
+  const phase = ((t-0.15)/0.73*7) % 1;
+  const push = phase < 0.48;
+  const edge = push ? Math.min(phase/0.08, 1) : Math.min((phase-0.48)/0.08, 1);
+  const e = edge*edge*(3-2*edge);
+  return push ? 0.42 + 0.46*e : 0.88 - 0.46*e;
+}
+const watts=series(N,t=>90+110*interval(t)+8*Math.sin(t*40));
+const hr=series(N,t=>105+55*(1-Math.exp(-t*2.4))+10*Math.sin(t*20-0.6));
+const rpm=series(N,t=>58+16*interval(t)+2*Math.sin(t*30));
+const W=470,H=168,L=8,R=6,T=8,B=20;
+function map(arr,min,max){return arr.map((v,i)=>[L+(W-L-R)*i/(arr.length-1), T+(H-T-B)*(1-(v-min)/(max-min))]);}
+const wp=map(watts,60,230), hp=map(hr,90,180), rp=map(rpm,40,90);
+let g="";
+for(let k=0;k<4;k++){const y=T+(H-T-B)*k/3; g+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#232A34"/>';}
+const area=smooth(wp)+" L"+wp[wp.length-1][0].toFixed(1)+","+(H-B)+" L"+wp[0][0].toFixed(1)+","+(H-B)+" Z";
+g+='<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6FF4B" stop-opacity="0.26"/><stop offset="1" stop-color="#D6FF4B" stop-opacity="0"/></linearGradient></defs>';
+g+='<path d="'+area+'" fill="url(#wg)"/>';
+g+='<path d="'+smooth(rp)+'" fill="none" stroke="#7CC4FF" stroke-width="2"/>';
+g+='<path d="'+smooth(hp)+'" fill="none" stroke="#FF7A8A" stroke-width="2.2"/>';
+g+='<path d="'+smooth(wp)+'" fill="none" stroke="#D6FF4B" stroke-width="2.5"/>';
+["0:00","5:00","10:00","15:00","20:00"].forEach((lb,i,a)=>{
+  const x=L+(W-L-R)*i/(a.length-1);
+  g+='<text x="'+x+'" y="'+(H-4)+'" fill="#6B7584" font-size="10" font-family="Inter" text-anchor="'+(i===0?"start":i===a.length-1?"end":"middle")+'">'+lb+'</text>';
+});
+document.getElementById("chart").innerHTML=g;
+</script>
+</body></html>
